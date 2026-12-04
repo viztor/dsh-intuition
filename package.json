@@ -1,0 +1,55 @@
+{
+  "name": "dsh-intuition",
+  "version": "0.1.0",
+  "description": "Fast System One judgments inside DeepSeek Harness: a typed jev tool, an injected skill, and a preset-scoped review gate that can replace routine approval prompts.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/system-one.test.mjs && node test/approval.test.mjs && node test/gate.test.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "system-one",
+    "jev",
+    "decision-model",
+    "approval"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "node": ">=22",
+      "dsh": "^0.2.3-alpha.3",
+      "dshReleases": {
+        "0.2.3-alpha.3": "compatible"
+      }
+    }
+  }
+}

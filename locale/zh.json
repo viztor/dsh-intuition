@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Intuition",
+    "description": "用 System One 模型回答带类型的判断；选择 Intuition 预设后，可在工具执行前审查调用。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,40 @@
+# Bundle patch for `dsh-intuition`.
+#
+# One row. Everything below is a default the host's own patch layer can
+# override; a matching override replaces the complete `config`.
+#
+# The default is the keyless free route, so the tool works with no credential.
+# Swap `provider` for `typesafe`, `opencode`, `openrouter`, `vercel`, or
+# `cloudflare` when you want a paid model.
+#
+#   # Use Cloudflare's Clef instead of the free route.
+#   - id: dsh-intuition
+#     config:
+#       provider: cloudflare
+#       accountId: '<account-id>'
+#       model: clef-omni
+#
+#   # Review every call while the Intuition preset is selected.
+#   - id: dsh-intuition
+#     config:
+#       gate:
+#         enabled: true
+#         preset: intuition
+#
+#   # Keep one key per provider, so switching does not reuse the wrong one.
+#   - id: dsh-intuition
+#     config:
+#       provider: typesafe
+#       keys:
+#         typesafe: '...'
+#         opencode: '...'
+- insert:
+    - id: dsh-intuition
+      name: 'dsh-intuition'
+      config:
+        provider: opencode-free
+        timeoutMs: 8000
+        approval:
+          enabled: false
+        gate:
+          enabled: false

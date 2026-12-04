@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Intuition",
+    "description": "Answers typed judgments with a System One model, and can review tool calls before they run when the Intuition preset is selected.",
+    "detail": "docs/DETAIL.md"
+  }
+}

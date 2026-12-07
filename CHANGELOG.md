@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Both DSH channels** — `engines.dsh` is now
+  `>=0.2.2-rc.1 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0`, so the plugin loads on
+  the rc channel (`0.2.2-rc.5`) and the alpha channel (`0.2.3-alpha.4`, plus
+  future `0.2.3-rc.*`). The previous `^0.2.3-alpha.3` refused the rc channel.
+- **Release matrix** — `dsh.compatibility.dshReleases` records `0.2.2-rc.5` and
+  `0.2.3-alpha.4`; no host API this plugin uses changed across either channel,
+  so no source port was needed.
+
 ## 0.1.0
 
 First release, as `dsh-intuition` (formerly `dsh-system-one`).

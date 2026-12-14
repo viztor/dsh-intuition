@@ -7,6 +7,7 @@
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./cordis.patch.yml": "./cordis.patch.yml",
@@ -24,7 +25,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node test/system-one.test.mjs && node test/approval.test.mjs && node test/gate.test.mjs"
+    "test": "node test/system-one.test.mjs && node test/approval.test.mjs && node test/gate.test.mjs",
+    "test:client": "node test/client.test.mjs"
   },
   "keywords": [
     "deepseek-harness",
@@ -52,6 +54,19 @@
         "0.2.3-alpha.3": "compatible",
         "0.2.3-alpha.4": "compatible"
       }
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ],
+      "platform": "web",
+      "immediately": true
     }
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "3.20.0"
   }
 }

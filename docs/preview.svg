@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="preview-title preview-desc">
+  <title id="preview-title">A typed judgment returns a probability, and the panel that configures the provider, model and review thresholds</title>
+  <desc id="preview-desc">On the left, a jev call with three questions about one piece of state answers readable=yes (p=0.94), tone=firm and risk=0.12. On the right, the Intuition settings panel shows the provider menu, model field, and the approval and gate thresholds. Beneath both, a note names the vendor, model and route that answered.</desc>
+
+  <defs>
+    <linearGradient id="intuition-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#2E9BFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card surface, matching the harness panel radius. -->
+  <rect x="28" y="28" width="584" height="196" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.16"/>
+  <line x1="320" y1="28" x2="320" y2="224" stroke="currentColor" stroke-opacity="0.12"/>
+
+  <!-- Left: one call, three typed answers. -->
+  <g>
+    <text x="52" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="currentColor" fill-opacity="0.55">JEV · ONE CALL, THREE QUESTIONS</text>
+
+    <text x="52" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor" fill-opacity="0.85">readable</text>
+    <text x="150" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">yes (p=0.94)</text>
+
+    <text x="52" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor" fill-opacity="0.85">tone</text>
+    <text x="150" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">firm, confidence 0.81</text>
+
+    <text x="52" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor" fill-opacity="0.85">risk</text>
+    <text x="150" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">0.12 — low</text>
+
+    <!-- A probability bar: the number made visible. -->
+    <rect x="52" y="158" width="232" height="4" rx="2" fill="currentColor" fill-opacity="0.12"/>
+    <rect x="52" y="158" width="218" height="4" rx="2" fill="url(#intuition-accent)"/>
+    <text x="52" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.55">probabilities, not prose</text>
+  </g>
+
+  <!-- Right: the configuration panel this bundle adds. -->
+  <g>
+    <text x="344" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="currentColor" fill-opacity="0.55">PLUGINS → INTUITION</text>
+
+    <text x="344" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.7">Provider</text>
+    <rect x="344" y="90" width="248" height="26" rx="7" fill="none" stroke="currentColor" stroke-opacity="0.25"/>
+    <text x="356" y="107" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">opencode-free · keyless</text>
+
+    <text x="344" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.7">Approval threshold</text>
+    <rect x="470" y="128" width="122" height="26" rx="7" fill="none" stroke="currentColor" stroke-opacity="0.25"/>
+    <text x="482" y="145" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">0.92</text>
+
+    <text x="344" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.7">Intuition gate</text>
+    <!-- A switch, on. -->
+    <rect x="478" y="174" width="36" height="20" rx="10" fill="url(#intuition-accent)"/>
+    <circle cx="504" cy="184" r="8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Footer: what actually answered. -->
+  <text x="52" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.55">TypeSafe jev-1.13-free · free</text>
+  <text x="52" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.4">OpenCode Zen route — the model and route come from the response, not the configuration</text>
+</svg>

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Intuition",
-    "description": "用 System One 模型回答带类型的判断；选择 Intuition 预设后，可在工具执行前审查调用。",
-    "detail": "docs/DETAIL.md"
+    "title": "直觉判断",
+    "description": "用 System One 模型回答带类型的判断，并可在工具执行前审查调用。提供方、模型与审查阈值在「插件 → 直觉判断」中配置。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

@@ -586,6 +586,9 @@ assert.equal(listeners['approval/request'].options.prepend, true);
 assert.equal(typeof dispose, 'function');
 dispose();
 
+// Approval off: the listener is mounted but inert, so the settings panel can
+// switch it on without a restart. Mounting it conditionally would make that
+// switch save a value that only applied after the plugin re-activated.
 const disabled = {};
 apply(
   {
@@ -595,8 +598,17 @@ apply(
   },
   { apiKey: 'k', approval: { enabled: false } },
 );
-assert.equal(disabled['approval/request'], undefined);
+assert.ok(disabled['approval/request'], 'the approval listener must stay mounted while off');
 assert.ok(disabled['tools/pre-execute']);
+{
+  let asked = 0;
+  const decision = await disabled['approval/request'].listener(
+    { toolName: 'bash', callId: 'c1', signal: undefined },
+    async () => ((asked += 1), 'ask'),
+  );
+  assert.equal(decision, 'ask', 'an inert listener must delegate to the normal prompt');
+  assert.equal(asked, 1);
+}
 
 // Injection: a prompt section and a runtime skill register when the services exist.
 {
@@ -621,10 +633,48 @@ assert.ok(disabled['tools/pre-execute']);
   assert.equal(sections[0].name, 'dsh-intuition');
   assert.match(sections[0].text, /jev/);
   assert.equal(registered.length, 1);
-  assert.equal(registered[0].name, 'system-one');
+  assert.equal(registered[0].name, 'intuition');
   assert.equal(registered[0].source, 'runtime');
   assert.match(registered[0].content, /noul/);
   disposeRich();
 }
 
 console.log('system-one tests OK');
+
+// Regression: the settings panel writes `model: ''` when the field is left
+// empty, and an empty string used to resolve as a model named "". That is not
+// cosmetic — `keyless` belongs to the free model, so the empty field dropped the
+// keyless flag and sent the stored OpenCode key, which the free route answers
+// with 401 while the same request without a key succeeds.
+{
+  for (const empty of ['', '   ']) {
+    const resolved = resolveProvider({ provider: 'opencode-free', model: empty });
+    assert.equal(resolved.model, 'jev-1.13-free', 'an empty model must fall back to the alias model');
+    assert.equal(resolved.keyless, true, 'the free route must stay keyless when the model field is empty');
+  }
+  // An explicit paid model still turns the key back on, so the fallback is not
+  // papering over a real choice.
+  assert.equal(resolveProvider({ provider: 'opencode-free', model: 'jev-1.14' }).keyless, false);
+}
+
+// Regression: a missing key used to name `keys.<display label>`, which nothing
+// reads (`keys` is indexed by provider name) and the literal placeholder
+// "provider" instead of the variable to set. A hint that names a key you cannot
+// set is worse than no hint.
+{
+  const { buildRoutes } = await import('../lib/index.js');
+  const [route] = buildRoutes(resolveConfig({ provider: 'typesafe' }));
+  assert.equal(route.provider, 'typesafe', 'route must carry the keys-map name');
+  assert.equal(route.keyEnv, 'TYPESAFE_API_KEY', 'route must carry the variable to set');
+
+  const client = createClient({
+    routes: [{ ...route, getApiKey: async () => null }],
+    timeoutMs: 1000, maxStateChars: 500, cacheTtlMs: 0, headers: {}, logger: {},
+  });
+  const error = await client
+    .ask({ state: 's', questions: [{ id: 'q', type: 'noul', instructions: 'i' }] })
+    .then(() => null, (err) => err);
+  assert.equal(error.code, 'unconfigured');
+  assert.match(error.message, /keys\.typesafe/, 'the hint must name a key the user can set');
+  assert.match(error.message, /TYPESAFE_API_KEY/, 'the hint must name the real environment variable');
+}

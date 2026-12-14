@@ -141,7 +141,7 @@ resolvable at every step:
 1. remove the old bundle while its path still exists
 2. rename the directory and `package.json`
 3. install from the new path
-4. restart, then confirm the `jev` tool and the `system-one` skill are present
+4. restart, then confirm the `jev` tool and the `intuition` skill are present
 
 ## Open questions
 

@@ -4,8 +4,14 @@
 # override; a matching override replaces the complete `config`.
 #
 # The default is the keyless free route, so the tool works with no credential.
-# Swap `provider` for `typesafe`, `opencode`, `openrouter`, `vercel`, or
-# `cloudflare` when you want a paid model.
+# Every tunable below is also editable in the Web GUI under Plugins →
+# Intuition, which writes these same flat keys. Edit them by hand here when you
+# want a value pinned in the profile rather than stored by the settings form.
+#
+# The keys are flat (`approvalThreshold`, not `approval.threshold`) because the
+# settings form resolves a field by a plain property lookup and cannot save
+# through a nested node. The nested spelling is still accepted when written by
+# hand — `approval: { enabled: true }` works — and wins over its flat alias.
 #
 #   # Use Cloudflare's Clef instead of the free route.
 #   - id: dsh-intuition
@@ -17,11 +23,12 @@
 #   # Review every call while the Intuition preset is selected.
 #   - id: dsh-intuition
 #     config:
-#       gate:
-#         enabled: true
-#         preset: intuition
+#       gateEnabled: true
+#       gatePreset: intuition
 #
 #   # Keep one key per provider, so switching does not reuse the wrong one.
+#   # (`keys` has no panel field: it holds credentials, which belong in the
+#   # credentials store, not in a settings form.)
 #   - id: dsh-intuition
 #     config:
 #       provider: typesafe
@@ -34,7 +41,5 @@
       config:
         provider: opencode-free
         timeoutMs: 8000
-        approval:
-          enabled: false
-        gate:
-          enabled: false
+        approvalEnabled: false
+        gateEnabled: false

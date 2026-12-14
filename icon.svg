@@ -1,5 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 6h4l4 6-4 6H4"/>
-  <path d="M20 6h-4l-4 6 4 6h4"/>
-  <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Intuition">
+  <title>Intuition</title>
+  <defs>
+    <linearGradient id="intuition-glyph" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#2E9BFF"/>
+    </linearGradient>
+  </defs>
+  <!--
+    The DeepSeek Harness icon family: a softly tinted rounded square carrying
+    one vibrant glyph — pale lavender container, DeepSeek-blue to violet hue.
+
+    The glyph is a probability converging: two bars narrowing from the edges
+    toward a single dot, drawn as solid geometry with generous weights. That is
+    the whole idea of the plugin in one mark — an open question reduced to one
+    number — and it is fill-only, so it stays crisp at the 20px the Plugins list
+    renders it at instead of dissolving into grey hairlines.
+  -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#F0EDFE"/>
+
+  <!-- Two tapered arms: wide at the rim, narrow at the decision. -->
+  <path d="M15 17.5 27.2 27.4a2.6 2.6 0 0 1 .9 2v1.8a2.6 2.6 0 0 1-1 2.1L15 42.8Z" fill="url(#intuition-glyph)" opacity="0.55"/>
+  <path d="M49 17.5 36.8 27.4a2.6 2.6 0 0 0-.9 2v1.8a2.6 2.6 0 0 0 1 2.1L49 42.8Z" fill="url(#intuition-glyph)" opacity="0.85"/>
+
+  <!-- The settled answer: a solid node with a punched ring, so the mark reads
+       as a judgment rather than an hourglass at small sizes. -->
+  <circle cx="32" cy="31.5" r="7.2" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="32" cy="31.5" r="5.4" fill="url(#intuition-glyph)"/>
+  <circle cx="32" cy="31.5" r="2.1" fill="#FFFFFF"/>
 </svg>
